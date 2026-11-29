@@ -1,67 +1,47 @@
-# Project One Storyboard | Text-Based Adventure Game
-
-> Complete the `TODO:` prompts using your own game idea. This file is a graded
-> Project One deliverable and later becomes a reference for Project Two.
+# Project One Storyboard | Avengers Assemble: The Seventh Hero
 
 ## Theme and Storyline
 
-**Theme:**
+**Theme:** Superhero teamwork. Reforge is the newest Avenger, and their first mission is to bring the team back together. Each hero has a part to play, including the rookie.
 
-TODO: Name and briefly describe your game's theme.
-
-**Storyline:**
-
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
+**Storyline:** It's your first day at Avengers Tower as Reforge, and Doctor Doom has already taken over the Command Center. You start in the Lobby with the power of molecular reconstruction, which means you can reshape a sealed door just by touching it. JARVIS announces your arrival as you search the tower for Hawkeye, Hulk, Iron Man, Black Widow, Spider-Man, and Thor. Walk into the Command Center with anybody missing, and Doom traps you in a force field before you can touch anything. Bring all six, and Iron Man takes down Doom's shield so Spider-Man can web him to the platform. You turn the web to metal while Hawkeye and Black Widow disable his gauntlets. Hulk smashes Doom into the platform, and Thor finishes the fight with Stormbreaker. When the tower alarms finally go quiet, JARVIS says, Reforge, welcome to the Avengers.
 
 ## Rooms
 
-Project One requires a minimum of eight rooms.
-
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
-
-Add more rooms if your design needs them.
+1. Lobby ? Reforge starts here. No collectible.
+2. Training Range ? Hawkeye
+3. Science Lab ? Hulk
+4. Workshop ? Iron Man
+5. Security Office ? Black Widow
+6. Observation Deck ? Spider-Man
+7. Storm Chamber ? Thor
+8. Command Center ? Doctor Doom waits here. No collectible.
 
 ## Items
 
-With the minimum eight-room design, Project One requires at least six items.
-Every room except the start room and villain room must contain one item.
+In my game, collecting an item means recruiting an Avenger. Each hero joins the team roster once.
 
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
-
-If you add rooms beyond the minimum, add an item for every additional room
-except the start room and villain room.
+1. Hawkeye
+2. Hulk
+3. Iron Man
+4. Black Widow
+5. Spider-Man
+6. Thor
 
 ## Villain
 
-TODO: Identify and briefly describe the villain.
+Doctor Doom has taken over the Command Center. He knows Reforge needs to touch something to reshape it, so if the team arrives short, he catches Reforge in a force field. The player can reach him through the south door of the Observation Deck or the east door of the Storm Chamber.
 
 ## Storyboard and Map Check
 
-Before submitting, compare this storyboard with `game_map.drawio`.
-
-* [ ] I included eight (8) rooms.
-* [ ] I included six (6) collectable items.
-* [ ] The start room has no item.
-* [ ] The villain room has no item.
-* [ ] Every room except the start room and villain room contains one item.
-* [ ] Room, item, and villain names match my map.
-* [ ] The map allows the player to collect all required items before the
-  villain is encountered.
+- [x] I included eight rooms.
+- [x] I included six collectible heroes.
+- [x] The Lobby has no collectible.
+- [x] The Command Center has no collectible.
+- [x] Each of the other six rooms has one hero to recruit.
+- [x] The room, hero, and villain names match my map.
+- [x] The player can recruit all six heroes before entering the Command Center.
 
 ## Project Two Handoff
 
-Keep this file after Project One. In Module Seven, use these names and design
-choices when building the final room/item dictionary and player-facing output.
+JARVIS announces each room when Reforge enters. The player uses `go` and a direction to move or `get` and a hero's name to recruit. Recruiting the sixth hero gets the team ready. Entering the Command Center triggers the final roster check.
