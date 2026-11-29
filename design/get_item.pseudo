@@ -2,32 +2,54 @@
 #
 # Graded checkpoint: Module Five Project One
 # Later use: get-item and inventory design for M7 Project Two
-#
-# Review the course-provided get-item flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
+# Game: Avengers Assemble: The Seventh Hero
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    # The movement loop already asked for a command. If the player typed
+    # "get Black Widow", I want to keep both words in her name.
+    RECEIVE requested_hero, current_room, and team_roster from the movement loop
+    Ignore capitalization and extra spaces when comparing names.
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    # This is where each hero starts. Once a hero joins the team,
+    # their room stays empty for the rest of the game.
+    # Security Office   - Black Widow
+    # Science Lab       - Hulk
+    # Training Range    - Hawkeye
+    # Workshop          - Iron Man
+    # Storm Chamber     - Thor
+    # Observation Deck  - Spider-Man
+    # Lobby and Command Center start empty.
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    LET room_hero = the hero still available in current_room, or empty
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    IF requested_hero is already in team_roster THEN
+        # If I type "get Hulk" twice, I still only have one Hulk.
+        PUT "JARVIS: ", requested_hero, " is already on your team."
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+    ELSE IF room_hero is empty THEN
+        PUT "JARVIS: There is no hero to recruit in the ", current_room, "."
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+    ELSE IF requested_hero matches room_hero THEN
+        ADD room_hero to team_roster
+        Mark current_room as empty
+        PUT "JARVIS: ", room_hero, " has joined your team."
+        PUT "Roster update: ", the number of heroes in team_roster, " of 6."
+
+        IF the number of heroes in team_roster = 6 THEN
+            PUT "JARVIS: All six Avengers are assembled, Reforge."
+            PUT "Your team is ready to face Doctor Doom."
+        END IF
+
+    ELSE
+        # If I ask for Thor in the Science Lab and Hulk is there,
+        # JARVIS tells me who I can actually recruit.
+        PUT "JARVIS: ", requested_hero, " is not in the ", current_room, "."
+        PUT "JARVIS: ", room_hero, " is available to recruit."
+    END IF
+
+    # Even with all six heroes, I still want the player to decide
+    # when to walk into the Command Center.
+    RETURN to the movement loop for the player's next command
 
 END get_item
-
-
-# References
-
