@@ -1,25 +1,65 @@
-# Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+# Reforge starts in the Lobby. I want the player to choose who to recruit first.
+LET current_room = "Lobby"
+LET team_roster = empty
+LET game_over = false
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+# Use the row for the room Reforge is in. A dash means there is no door.
+# Room              | North          | South            | East             | West
+# Lobby             | Science Lab    | Storm Chamber    | Observation Deck | Security Office
+# Training Range    | -              | Security Office  | Science Lab      | -
+# Science Lab       | -              | Lobby            | Workshop         | Training Range
+# Workshop          | -              | Observation Deck | -                | Science Lab
+# Security Office   | Training Range | -                | Lobby            | -
+# Observation Deck  | Workshop       | Command Center   | -                | Lobby
+# Storm Chamber     | Lobby          | -                | Command Center   | -
+# Command Center    | The game ends when Reforge enters this room.
 
-# TODO 2: Prompt for and receive the player's movement command.
+PUT "JARVIS: Reforge has arrived in the Lobby."
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+WHILE game_over = false
+    PUT "Enter go and a direction, or get and a hero's name."
+    GET command
+    Ignore capitalization and extra spaces when checking the command.
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+    IF command is "go north", "go south", "go east", or "go west" THEN
+        LET direction = the word after "go"
+        LET next_room = the entry for current_room and direction on the map
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+        IF next_room = "-" THEN
+            # The direction makes sense. There just isn't a door there.
+            PUT "JARVIS: There is no ", direction, " exit from the ", current_room, "."
+        ELSE
+            LET current_room = next_room
+            PUT "JARVIS: Reforge has arrived in the ", current_room, "."
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+            IF current_room = "Command Center" THEN
+                # I put the roster check here because getting the sixth hero
+                # still leaves the player one choice: when to go face Doom.
+                IF the number of heroes in team_roster = 6 THEN
+                    PUT "Iron Man takes down Doom's shield. Spider-Man webs him to the platform."
+                    PUT "Reforge turns the web to metal while Hawkeye and Black Widow disable Doom's gauntlets."
+                    PUT "Hulk smashes Doom into the platform. Thor delivers the final blow with Stormbreaker."
+                    PUT "JARVIS: Reforge, welcome to the Avengers."
+                ELSE
+                    PUT "JARVIS: Team incomplete. Missing Avengers:"
+                    PUT the names of the required heroes missing from team_roster
+                    PUT "Doom traps Reforge in a force field before Reforge can touch anything."
+                    PUT "JARVIS: Mission failed."
+                END IF
+                LET game_over = true
+            ELSE
+                IF an unrecruited hero is in current_room THEN
+                    PUT "JARVIS: ", the hero's name, " is present."
+                END IF
+            END IF
+        END IF
+
+    ELSE IF the first word is "get" AND a name follows THEN
+        Use get_item.pseudo to check the name and update team_roster.
+
+    ELSE
+        # This is the only time I want JARVIS to list the exits.
+        PUT "JARVIS: Command unrecognized. Available exits:"
+        PUT each direction that has a door in current_room
+    END IF
+END WHILE
