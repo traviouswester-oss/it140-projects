@@ -40,8 +40,3 @@ Doctor Doom has taken over the Command Center. He knows Reforge needs to touch s
 - [x] The Command Center has no collectible.
 - [x] Each of the other six rooms has one hero to recruit.
 - [x] The room, hero, and villain names match my map.
-- [x] The player can recruit all six heroes before entering the Command Center.
-
-## Project Two Handoff
-
-JARVIS announces each room when Reforge enters. The player uses `go` and a direction to move or `get` and a hero's name to recruit. Recruiting the sixth hero gets the team ready. Entering the Command Center triggers the final roster check.
