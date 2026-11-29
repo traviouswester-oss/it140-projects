@@ -34,32 +34,3 @@ WHILE game_over = false
 
             IF current_room = "Command Center" THEN
                 # I put the roster check here because getting the sixth hero
-                # still leaves the player one choice: when to go face Doom.
-                IF the number of heroes in team_roster = 6 THEN
-                    PUT "Iron Man takes down Doom's shield. Spider-Man webs him to the platform."
-                    PUT "Reforge turns the web to metal while Hawkeye and Black Widow disable Doom's gauntlets."
-                    PUT "Hulk smashes Doom into the platform. Thor delivers the final blow with Stormbreaker."
-                    PUT "JARVIS: Reforge, welcome to the Avengers."
-                ELSE
-                    PUT "JARVIS: Team incomplete. Missing Avengers:"
-                    PUT the names of the required heroes missing from team_roster
-                    PUT "Doom traps Reforge in a force field before Reforge can touch anything."
-                    PUT "JARVIS: Mission failed."
-                END IF
-                LET game_over = true
-            ELSE
-                IF an unrecruited hero is in current_room THEN
-                    PUT "JARVIS: ", the hero's name, " is present."
-                END IF
-            END IF
-        END IF
-
-    ELSE IF the first word is "get" AND a name follows THEN
-        Use get_item.pseudo to check the name and update team_roster.
-
-    ELSE
-        # This is the only time I want JARVIS to list the exits.
-        PUT "JARVIS: Command unrecognized. Available exits:"
-        PUT each direction that has a door in current_room
-    END IF
-END WHILE
